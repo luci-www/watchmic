@@ -34,3 +34,6 @@ release/
 *.keystore
 *.jks
 !android/debug.keystore.bak
+
+# APK 属于构建产物，走 Release 附件
+android/*.apk
