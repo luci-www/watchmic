@@ -1,0 +1,335 @@
+{
+  "version": 2,
+  "wake": [
+    "腕麦",
+    "腕卖",
+    "腕脉",
+    "万麦",
+    "玩麦",
+    "弯麦",
+    "腕迈",
+    "小腕"
+  ],
+  "commands": [
+    {
+      "name": "打开微信",
+      "say": [
+        "打开微信",
+        "微信"
+      ],
+      "do": {
+        "type": "app",
+        "target": "微信"
+      }
+    },
+    {
+      "name": "打开哔哩哔哩",
+      "say": [
+        "打开哔哩哔哩",
+        "哔哩哔哩",
+        "打开b站",
+        "b站",
+        "bilibili"
+      ],
+      "do": {
+        "type": "app",
+        "target": "哔哩哔哩"
+      }
+    },
+    {
+      "name": "打开浏览器",
+      "say": [
+        "打开浏览器",
+        "浏览器",
+        "打开网页"
+      ],
+      "do": {
+        "type": "app",
+        "target": "浏览器"
+      }
+    },
+    {
+      "name": "打开音乐",
+      "say": [
+        "打开音乐",
+        "放首歌",
+        "听歌"
+      ],
+      "do": {
+        "type": "app",
+        "target": "音乐"
+      }
+    },
+    {
+      "name": "打开百度网盘",
+      "say": [
+        "打开百度网盘",
+        "打开网盘",
+        "网盘"
+      ],
+      "do": {
+        "type": "app",
+        "target": "网盘"
+      }
+    },
+    {
+      "name": "打开资源管理器",
+      "say": [
+        "打开资源管理器",
+        "打开文件管理器",
+        "打开我的电脑",
+        "资源管理器"
+      ],
+      "do": {
+        "type": "run",
+        "target": "explorer.exe"
+      }
+    },
+    {
+      "name": "打开记事本",
+      "say": [
+        "打开记事本",
+        "记事本"
+      ],
+      "do": {
+        "type": "run",
+        "target": "notepad.exe"
+      }
+    },
+    {
+      "name": "打开计算器",
+      "say": [
+        "打开计算器",
+        "计算器"
+      ],
+      "do": {
+        "type": "run",
+        "target": "calc.exe"
+      }
+    },
+    {
+      "name": "打开任务管理器",
+      "say": [
+        "打开任务管理器",
+        "任务管理器"
+      ],
+      "do": {
+        "type": "run",
+        "target": "taskmgr.exe"
+      }
+    },
+    {
+      "name": "打开设置",
+      "say": [
+        "打开设置",
+        "系统设置"
+      ],
+      "do": {
+        "type": "open",
+        "target": "ms-settings:"
+      }
+    },
+    {
+      "name": "打开终端",
+      "say": [
+        "打开终端",
+        "打开命令行",
+        "打开控制台"
+      ],
+      "do": {
+        "type": "run",
+        "target": "wt.exe"
+      }
+    },
+    {
+      "name": "回到桌面",
+      "say": [
+        "回到桌面",
+        "显示桌面",
+        "最小化全部"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "win+d"
+      }
+    },
+    {
+      "name": "锁屏",
+      "say": [
+        "锁屏",
+        "锁定电脑",
+        "锁屏吧"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "win+l"
+      }
+    },
+    {
+      "name": "截屏",
+      "say": [
+        "截屏",
+        "截图",
+        "屏幕截图"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "win+shift+s"
+      }
+    },
+    {
+      "name": "任务视图",
+      "say": [
+        "任务视图",
+        "所有窗口"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "win+tab"
+      }
+    },
+    {
+      "name": "切换窗口",
+      "say": [
+        "切换窗口",
+        "下一个窗口"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "alt+tab"
+      }
+    },
+    {
+      "name": "复制",
+      "say": [
+        "复制",
+        "复制一下"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "ctrl+c"
+      }
+    },
+    {
+      "name": "粘贴",
+      "say": [
+        "粘贴",
+        "粘贴一下"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "ctrl+v"
+      }
+    },
+    {
+      "name": "保存",
+      "say": [
+        "保存",
+        "保存一下"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "ctrl+s"
+      }
+    },
+    {
+      "name": "撤销",
+      "say": [
+        "撤销",
+        "撤销一下",
+        "回退"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "ctrl+z"
+      }
+    },
+    {
+      "name": "全选",
+      "say": [
+        "全选",
+        "全部选中"
+      ],
+      "do": {
+        "type": "hotkey",
+        "target": "ctrl+a"
+      }
+    },
+    {
+      "name": "播放暂停",
+      "say": [
+        "播放暂停",
+        "暂停",
+        "继续播放",
+        "播放"
+      ],
+      "do": {
+        "type": "media",
+        "target": "play_pause"
+      }
+    },
+    {
+      "name": "下一首",
+      "say": [
+        "下一首",
+        "下一曲",
+        "切歌"
+      ],
+      "do": {
+        "type": "media",
+        "target": "next"
+      }
+    },
+    {
+      "name": "上一首",
+      "say": [
+        "上一首",
+        "上一曲"
+      ],
+      "do": {
+        "type": "media",
+        "target": "previous"
+      }
+    },
+    {
+      "name": "静音",
+      "say": [
+        "静音",
+        "关闭声音",
+        "别出声"
+      ],
+      "do": {
+        "type": "media",
+        "target": "mute"
+      }
+    },
+    {
+      "name": "音量加",
+      "say": [
+        "音量加",
+        "大声点",
+        "声音大一点",
+        "调大音量"
+      ],
+      "do": {
+        "type": "media",
+        "target": "volume_up",
+        "times": 4
+      }
+    },
+    {
+      "name": "音量减",
+      "say": [
+        "音量减",
+        "小声点",
+        "声音小一点",
+        "调小音量"
+      ],
+      "do": {
+        "type": "media",
+        "target": "volume_down",
+        "times": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 构建产物
+build/
+dist/
+_runtime/
+*.exe
+android/build/
+
+# 运行数据
+models/
+captures/
+*.wav
+receiver_app.log
+voice_log.txt
+receiver_app.json
+.show_window
+
+# 本地环境
+.venv/
+wm_env/
+
+# PyInstaller
+*.spec
+*.idsig
+
+# 发布产物：作为 GitHub Release 附件上传，不进仓库
+release/
