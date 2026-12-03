@@ -2090,6 +2090,8 @@ def main():
     menu.addSeparator()
     a_setup = menu.addAction("连接自检…")
     a_setup.triggered.connect(win.open_setup)
+    a_cmd = menu.addAction("语音指令…")
+    a_cmd.triggered.connect(win.open_cmd_manager)
     a_log = menu.addAction("打开日志")
     a_log.triggered.connect(lambda: os.startfile(LOG_PATH) if os.path.exists(LOG_PATH) else None)
     a_out = menu.addAction("打开录音目录")
