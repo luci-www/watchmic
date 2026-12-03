@@ -524,7 +524,7 @@ class Engine(QObject):
 
             # 松手是通过控制包通知的，而那一刻之后手表就不再发音频了。
             # 所以要在这里（每轮循环都跑）发现"已经松手"，把最后半句冲刷出来，
-            # 否则用户说完「腕麦 打开记事本」，Vosk 还在等静音，永远不出结果。
+            # 否则用户说完「小麦 打开记事本」，Vosk 还在等静音，永远不出结果。
             if self._voice is not None and self._remote is not None \
                     and self._voice_talk and not self._remote.talking:
                 self._voice_talk = False
@@ -564,7 +564,7 @@ class Engine(QObject):
     def _voice_clear(self, n: int):
         """识别到唤醒词：先松 Ctrl+Win 让微信输入法把这句话提交上屏，再逐字退格。
 
-        不这么干的话，按住麦克风说「腕麦 打开哔哩哔哩」，输入框里会留下
+        不这么干的话，按住麦克风说「小麦 打开哔哩哔哩」，输入框里会留下
         「万麦打开哔哩哔哩」—— 小模型听错字更难看。
         """
         r = self._remote

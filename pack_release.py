@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "pc")
 OUT_DIR = os.path.join(HERE, "release")
 os.makedirs(OUT_DIR, exist_ok=True)
-OUT = os.path.join(OUT_DIR, "WatchMic-win64-v1.0.zip")
+OUT = os.path.join(OUT_DIR, "WatchMic-win64-v1.1.zip")
 
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
     exe = os.path.join(SRC, "腕麦.exe")

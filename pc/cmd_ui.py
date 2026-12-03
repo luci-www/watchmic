@@ -7,7 +7,7 @@
     左：所有指令            右：这一条怎么喊、要干什么
     底部：[新建] [删除]      [测试一下] [保存]
 
-一条指令 = 名字 + 说法（说「腕麦 + 说法」触发）+ 动作。
+一条指令 = 名字 + 说法（说「小麦 + 说法」触发）+ 动作。
 动作支持五类：
     app     打开本机软件（选 exe 路径，或只填程序名）
     open    打开网址 / 文件夹 / 协议（https://… / C:\\某目录 / ms-settings:）
@@ -264,7 +264,7 @@ class CmdManager(QWidget):
         t.setObjectName("title")
         lay.addWidget(t)
 
-        s = QLabel("说「腕麦」+ 说法 → 做下面这件事")
+        s = QLabel("说「小麦」+ 说法 → 做下面这件事")
         s.setObjectName("sub")
         s.setAlignment(Qt.AlignLeft | Qt.AlignBottom)
         lay.addWidget(s, 1)
@@ -331,7 +331,7 @@ class CmdManager(QWidget):
         right.addWidget(self.ed_name)
 
         right.addSpacing(6)
-        right.addWidget(field("怎么喊它（每行一种说法，说「腕麦 + 其中任意一条」就触发）"))
+        right.addWidget(field("怎么喊它（每行一种说法，说「小麦 + 其中任意一条」就触发）"))
         self.ed_say = QPlainTextEdit()
         self.ed_say.setPlaceholderText("打开哔哩哔哩\n哔哩哔哩\nb站")
         self.ed_say.setFixedHeight(104)

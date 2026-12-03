@@ -50,7 +50,7 @@ a single lost packet does not produce an audible gap.
 | Wireless microphone | 16 kHz / 16-bit mono, 20 ms packets, ~130 ms end-to-end latency |
 | Trackpad | cursor movement with speed-based acceleration, tap to click, backspace, enter |
 | Crown scrolling | rolling the crown scrolls the focused window, adjustable gain |
-| Offline voice commands | say "watchmic, open notepad" — recognised locally by Vosk, nothing uploaded |
+| Offline voice commands | say the wake word 「小麦」 then a command — e.g. 「小麦 打开记事本」 (open notepad). Recognised by Vosk on-device, nothing uploaded |
 | Connection self-check | explains *why* it is not connecting instead of leaving you guessing |
 | Auto start | optional tray-resident mode, starts receiving at login |
 | No cloud | everything stays on your LAN |
@@ -73,8 +73,13 @@ unzip it so the path becomes `models/vosk-model-small-cn-0.22/`, or let the scri
 python fetch_model.py
 ```
 
-Without the model, dictation still works end to end — only the "watchmic, open notepad" phrases are
+Without the model, dictation still works end to end — only the 「小麦 …」 command phrases are
 unavailable, and the log will say `Failed to create a model`.
+
+> The wake word is 「小麦」 (xiǎomài, "wheat"). It replaced the original 「腕麦」 because the
+> recogniser kept hearing the latter as 「外卖」 (takeaway). Near-homophones like 「晓麦」「筱麦」 are
+> accepted directly; common words that sound similar (「小卖」 as in 小卖部, 「小迈」) only fire when
+> followed by a recognisable command, so ordinary speech will not trigger them.
 
 ## Quick start
 

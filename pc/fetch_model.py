@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """fetch_model.py — 下载语音指令用的 Vosk 模型。
 
-听写不依赖它；没有模型只是「腕麦 打开记事本」这类指令用不了。
+听写不依赖它；没有模型只是「小麦 打开记事本」这类指令用不了。
 模型约 42 MB，解压后约 60 MB，放在程序目录下的 models/ 里。
 
     python fetch_model.py
@@ -88,7 +88,7 @@ def main() -> int:
 
     if os.path.isdir(TARGET):
         print("完成：%s" % TARGET)
-        print("重启腕麦后，「腕麦 打开记事本」这类指令就能用了。")
+        print("重启腕麦后，「小麦 打开记事本」这类指令就能用了。")
         return 0
 
     print("解压后没找到 %s，请检查 %s 目录结构" % (NAME, DEST))

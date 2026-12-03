@@ -1,14 +1,10 @@
 {
   "version": 2,
   "wake": [
-    "腕麦",
-    "腕卖",
-    "腕脉",
-    "万麦",
-    "玩麦",
-    "弯麦",
-    "腕迈",
-    "小腕"
+    "小麦",
+    "晓麦",
+    "筱麦",
+    "校卖"
   ],
   "commands": [
     {
@@ -33,7 +29,7 @@
       ],
       "do": {
         "type": "app",
-        "target": "哔哩哔哩"
+        "target": "D:\\APP\\bilibili\\哔哩哔哩.exe"
       }
     },
     {
@@ -57,7 +53,7 @@
       ],
       "do": {
         "type": "app",
-        "target": "音乐"
+        "target": "D:\\APP\\QQMusic\\QQMusic2281.21.33.44\\QQMusic.exe"
       }
     },
     {
@@ -329,6 +325,17 @@
         "type": "media",
         "target": "volume_down",
         "times": 4
+      }
+    },
+    {
+      "name": "打开豆包",
+      "say": [
+        "打开豆包",
+        "打开豆包工作"
+      ],
+      "do": {
+        "type": "app",
+        "target": "D:\\HRSoftstore\\Install\\doubaogongzuo\\DoubaoWork\\DoubaoWork.exe"
       }
     }
   ]
