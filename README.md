@@ -1,5 +1,7 @@
 # WatchMic · 腕麦
 
+**English** · **[中文文档](README.zh-CN.md)**
+
 Turn an Android smartwatch into a **wireless microphone and trackpad** for your PC.
 
 Hold the watch's mic button, speak, and the text lands in whatever input box has focus — WeChat,
