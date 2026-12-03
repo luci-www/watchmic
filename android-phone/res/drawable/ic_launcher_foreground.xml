@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 自适应图标的前景层：只有麦克风，底色由 background 提供。
+     几何与 make_icon.py 完全一致（100×100 设计稿），靠 group 的 scale/translate
+     缩进 108 viewport 的 66dp 安全区，改形状时两个文件必须一起改。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.82"
+        android:scaleY="0.82"
+        android:translateX="13"
+        android:translateY="11.36">
+        <path
+            android:fillColor="#0B1F1A"
+            android:pathData="M39,30 A11,11 0 0,1 61,30 L61,44 A11,11 0 0,1 39,44 Z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#0B1F1A"
+            android:strokeWidth="6.5"
+            android:strokeLineCap="round"
+            android:pathData="M31,48 A19,19 0 0,0 69,48" />
+        <path
+            android:fillColor="#0B1F1A"
+            android:pathData="M46.5,63 H53.5 V79 H46.5 Z" />
+        <path
+            android:fillColor="#0B1F1A"
+            android:pathData="M42,79 H58 A3,3 0 0,1 61,82 A3,3 0 0,1 58,85 H42 A3,3 0 0,1 39,82 A3,3 0 0,1 42,79 Z" />
+    </group>
+</vector>

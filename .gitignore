@@ -37,3 +37,4 @@ release/
 
 # APK 属于构建产物，走 Release 附件
 android/*.apk
+android-phone/*.apk

@@ -110,6 +110,33 @@ unavailable, and the log will say `Failed to create a model`.
    **Stop → Start** so the audio stream is rebuilt. Point your input method's microphone at
    `CABLE Output`.
 
+## Android phone
+
+The watch is not the only device that can drive the PC. There is a phone client that speaks the
+same protocol, so **nothing changes on the PC side** — it cannot tell which device is talking.
+
+![Phone UI](docs/images/phone-main.png)
+
+The phone has far more screen than a watch, so the layout differs deliberately:
+
+| | Watch | Phone |
+|---|---|---|
+| Trackpad | small circular zone | **the entire screen** |
+| Keys | one row of square buttons | 「删除」/「按住说话」/「回车」, labelled in Chinese |
+| Crown scroll | physical crown | **swipe along the right edge** |
+| Talk mode | press-and-hold only | press-and-hold **or** tap-to-toggle |
+
+```bash
+adb install -r watchmic-phone.apk
+adb shell pm grant com.yan.watchmic.phone android.permission.RECORD_AUDIO
+```
+
+Package name is `com.yan.watchmic.phone` — it coexists with the watch app, neither overwrites the
+other.
+
+Settings (gear icon, top right) hold the talk mode toggle and three switches: vibration, key lock
+(disables 删除/回车 while recording, so releasing your thumb cannot eat a keystroke), and edge scroll.
+
 ## First-time setup
 
 On first launch WatchMic opens a **connection self-check**. It reads your network, tells you

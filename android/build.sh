@@ -66,19 +66,21 @@ echo "[6/7] zipalign"
 "$BT/zipalign.exe" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "[7/7] 签名"
-# 仓库里不放私钥。默认读 release.keystore，可用环境变量覆盖：
+# 仓库里不放私钥，也不保存默认签名密码。可用环境变量覆盖：
 #   SIGN_KEYSTORE / SIGN_ALIAS / SIGN_PASS
-# 没有这个文件时会生成一个仅用于本地测试的调试密钥——它不能用于分发，
-# 因为任何人拿到仓库都能签出「同源」的包覆盖安装。
+# 请使用自己的发布密钥；不要把密钥或密码提交到 Git。
 SIGN_KS="${SIGN_KEYSTORE:-release.keystore}"
 SIGN_ALIAS="${SIGN_ALIAS:-watchmic}"
-SIGN_PASS="${SIGN_PASS:-watchmic2026}"
+SIGN_PASS="${SIGN_PASS:-}"
 
 if [ ! -f "$SIGN_KS" ]; then
-  echo "  !! 没有找到 $SIGN_KS，生成一次性调试密钥（仅供本机测试）"
-  keytool -genkeypair -keystore "$SIGN_KS" -storepass "$SIGN_PASS" -keypass "$SIGN_PASS" \
-    -alias "$SIGN_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
+  echo "  !! 缺少签名密钥：$SIGN_KS"
+  echo "     请设置 SIGN_KEYSTORE、SIGN_ALIAS 和 SIGN_PASS 后重新构建。"
+  exit 1
+fi
+if [ -z "$SIGN_PASS" ]; then
+  echo "  !! 未设置 SIGN_PASS，拒绝使用空密码签名。"
+  exit 1
 fi
 
 "$BT/apksigner.bat" sign --ks "$SIGN_KS" --ks-pass "pass:$SIGN_PASS" \
