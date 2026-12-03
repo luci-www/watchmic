@@ -92,6 +92,12 @@ unavailable, and the log will say `Failed to create a model`.
    adb shell pm grant com.yan.watchmic android.permission.RECORD_AUDIO
    ```
 
+   ![Watch UI](docs/images/watch.gif)
+
+   The watch shows the PC's IP when discovery succeeds. Hold the centre button to talk — the dot
+   turns red and the label reads 录音 (recording). Swipe to move the cursor, double-tap to click,
+   roll the crown to scroll.
+
 3. **Same network** — connect the watch to the same router the PC is on. Hold the mic button on
    the watch; the PC finds it automatically.
 

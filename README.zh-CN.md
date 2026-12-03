@@ -84,6 +84,11 @@ python fetch_model.py
    adb shell pm grant com.yan.watchmic android.permission.RECORD_AUDIO
    ```
 
+   ![手表端界面](docs/images/watch.gif)
+
+   发现成功时，手表顶部会显示电脑的 IP。按住中间按钮说话——圆点变红、显示「录音」。
+   滑动移光标，双击左键，转表冠滚屏。
+
 3. **连同一个网** — 把手表连到电脑所在的那台路由器。按住手表麦克风，电脑会自动找到它。
 
 4. **把声音接出去** — 在「输出设备」里选虚拟声卡，然后按一次 **停止 → 开始** 重建音频流；
