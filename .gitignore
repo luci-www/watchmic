@@ -29,3 +29,8 @@ wm_env/
 
 # 发布产物：作为 GitHub Release 附件上传，不进仓库
 release/
+
+# 签名私钥：绝不入库
+*.keystore
+*.jks
+!android/debug.keystore.bak

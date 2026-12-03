@@ -8,7 +8,11 @@ Hold the watch's mic button, speak, and the text lands in whatever input box has
 a browser, an editor. Swipe the watch face to move the cursor, tap to click, roll the crown to
 scroll. No cloud, no account, no audio ever leaves your local network.
 
-![Main window](docs/images/main.png)
+![WatchMic in action](docs/images/demo.gif)
+
+*Interface preview rendered frame-by-frame from the real UI, not a screen recording. Hold the
+watch's mic button and the level ring responds; release and the text lands in whichever input box
+has focus.*
 
 > Tested on OPPO Watch 3 Pro (Wear OS 2 / Android 11) and Windows 11. Other Android watches with
 > Wi-Fi, a microphone and Bluetooth Classic should work, but are unverified.
@@ -59,6 +63,18 @@ or any app as a microphone; without it, WatchMic still saves recordings to disk.
 
 **Watch** — Android 6.0+ with Wi-Fi and a microphone. Both the watch and the PC must be on the
 same LAN.
+
+**Voice commands (optional)** — the offline recogniser needs a Vosk model, which is too large to
+keep in this repo. Download
+[vosk-model-small-cn-0.22](https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip) and
+unzip it so the path becomes `models/vosk-model-small-cn-0.22/`, or let the script do it:
+
+```bash
+python fetch_model.py
+```
+
+Without the model, dictation still works end to end — only the "watchmic, open notepad" phrases are
+unavailable, and the log will say `Failed to create a model`.
 
 ## Quick start
 
@@ -149,8 +165,21 @@ bash build.sh           # aapt2 + javac + d8 + apksigner, no Gradle required
 ```
 
 `android/build.sh` expects an Android SDK and a JDK 17; edit the paths at the top of the script to
-match your machine. The APK is signed with the bundled debug keystore — replace it with your own
-before publishing a release.
+match your machine.
+
+**Signing.** No key is committed to this repository — a public keystore would let anyone sign an
+APK that Android treats as a legitimate update of mine. `build.sh` reads `android/release.keystore`
+if it exists, and can be redirected with `SIGN_KEYSTORE` / `SIGN_ALIAS` / `SIGN_PASS`. If the file
+is missing it falls back to a throwaway debug key so local builds still work, but that key must not
+be used for distribution. To make your own:
+
+```bash
+keytool -genkeypair -keystore android/release.keystore -alias watchmic \
+  -keyalg RSA -keysize 2048 -validity 10950
+```
+
+Changing the signing key means existing installs have to be removed first, otherwise Android
+refuses with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
 
 ## Protocol notes
 

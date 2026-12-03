@@ -7,7 +7,9 @@
 按住手表上的麦克风键说话，文字就落进当前光标所在的输入框——微信、浏览器、编辑器都行；
 在表盘上滑动移光标，轻点左键，转表冠滚屏。全程走局域网，不经过任何服务器，录音不出本机。
 
-![主界面](docs/images/main.png)
+![腕麦工作时的样子](docs/images/demo.gif)
+
+*界面示意：由真实界面逐帧渲染合成，不是录屏。按住手表麦克风时电平环跟着跳，松手后文字落进当前输入框。*
 
 > 已在 OPPO Watch 3 Pro（Wear OS 2 / Android 11）与 Windows 11 上实测通过。
 > 其他带 Wi-Fi、麦克风和经典蓝牙的 Android 手表理论上都可以，但未验证。
@@ -54,6 +56,17 @@ USB   手表 ──(TCP)──► adb reverse ──► 电脑 :9000    （只�
 [VB-CABLE](https://vb-audio.com/Cable/)；不装也能用，只是录音只落盘。
 
 **手表** — Android 6.0+，有 Wi-Fi 和麦克风。手表和电脑必须在同一个局域网内。
+
+**语音指令（可选）** — 本地识别要一个 Vosk 模型，体积太大不适合放进仓库。下载
+[vosk-model-small-cn-0.22](https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip)
+后解压到 `models/`，让路径变成 `models/vosk-model-small-cn-0.22/`，或者直接跑脚本：
+
+```bash
+python fetch_model.py
+```
+
+没有模型时听写照常可用，只是「腕麦 打开记事本」这类指令用不了，日志里会出现
+`Failed to create a model`。
 
 ## 快速开始
 
@@ -139,7 +152,19 @@ bash build.sh           # aapt2 + javac + d8 + apksigner，不需要 Gradle
 ```
 
 `android/build.sh` 需要本机有 Android SDK 和 JDK 17，脚本开头的路径按自己的环境改。
-APK 用仓库里的 debug keystore 签名，正式发布前请换成自己的。
+
+**关于签名。** 仓库里**不放私钥**——公开的密钥等于让任何人都能签出被 Android 认定为
+「我的正式更新」的包。`build.sh` 会读 `android/release.keystore`，也可以用
+`SIGN_KEYSTORE` / `SIGN_ALIAS` / `SIGN_PASS` 指定别的位置。文件不存在时会退回到一个一次性
+调试密钥，保证本地能构建，但那个密钥**不能用于分发**。自己生成一个：
+
+```bash
+keytool -genkeypair -keystore android/release.keystore -alias watchmic \
+  -keyalg RSA -keysize 2048 -validity 10950
+```
+
+换签名后，已装的旧版本要先卸载，否则 Android 会以
+`INSTALL_FAILED_UPDATE_INCOMPATIBLE` 拒绝安装。
 
 ## 协议说明
 

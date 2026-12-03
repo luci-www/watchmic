@@ -66,13 +66,24 @@ echo "[6/7] zipalign"
 "$BT/zipalign.exe" -f -p 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
 echo "[7/7] 签名"
-if [ ! -f debug.keystore ]; then
-  keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
-    -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
+# 仓库里不放私钥。默认读 release.keystore，可用环境变量覆盖：
+#   SIGN_KEYSTORE / SIGN_ALIAS / SIGN_PASS
+# 没有这个文件时会生成一个仅用于本地测试的调试密钥——它不能用于分发，
+# 因为任何人拿到仓库都能签出「同源」的包覆盖安装。
+SIGN_KS="${SIGN_KEYSTORE:-release.keystore}"
+SIGN_ALIAS="${SIGN_ALIAS:-watchmic}"
+SIGN_PASS="${SIGN_PASS:-watchmic2026}"
+
+if [ ! -f "$SIGN_KS" ]; then
+  echo "  !! 没有找到 $SIGN_KS，生成一次性调试密钥（仅供本机测试）"
+  keytool -genkeypair -keystore "$SIGN_KS" -storepass "$SIGN_PASS" -keypass "$SIGN_PASS" \
+    -alias "$SIGN_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=Android Debug,O=Android,C=US" >/dev/null 2>&1
 fi
-"$BT/apksigner.bat" sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
-  --ks-key-alias androiddebugkey --out watchmic.apk "$OUT/aligned.apk"
-"$BT/apksigner.bat" verify watchmic.apk
+
+"$BT/apksigner.bat" sign --ks "$SIGN_KS" --ks-pass "pass:$SIGN_PASS" \
+  --key-pass "pass:$SIGN_PASS" --ks-key-alias "$SIGN_ALIAS" \
+  --out watchmic.apk "$OUT/aligned.apk"
+"$BT/apksigner.bat" verify --print-certs watchmic.apk | head -3
 ls -la watchmic.apk
 echo "OK"
